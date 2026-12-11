@@ -1,0 +1,18 @@
+[
+  {
+    "chunk_id": 0,
+    "document_id": "drdo-report",
+    "page_start": 1,
+    "page_end": 1,
+    "text": "DRDO develops defence technologies for India, including systems for military applications.",
+    "word_count": 12
+  },
+  {
+    "chunk_id": 1,
+    "document_id": "geography-report",
+    "page_start": 2,
+    "page_end": 2,
+    "text": "The capital of France is Paris, a major city in Western Europe.",
+    "word_count": 12
+  }
+]

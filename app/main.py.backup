@@ -1,0 +1,272 @@
+from pathlib import Path
+from uuid import UUID, uuid4
+
+import fitz
+from fastapi import FastAPI, File, HTTPException, UploadFile
+from pydantic import BaseModel, Field
+
+from app.services.chunking import chunk_document
+from app.services.embedding import embed_chunks
+from app.services.vector_store import build_index
+from app.services.rag_service import answer_question
+
+
+# ------------------------------------------------------------
+# APPLICATION CONFIGURATION
+# ------------------------------------------------------------
+
+app = FastAPI(
+    title="AI Document Intelligence Platform",
+    description="Upload PDFs and ask questions about their content.",
+    version="0.2.0",
+)
+
+UPLOAD_DIR = Path("uploads")
+STORAGE_DIR = Path("storage/documents")
+
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+STORAGE_DIR.mkdir(parents=True, exist_ok=True)
+
+MAX_FILE_SIZE = 25 * 1024 * 1024
+
+
+# ------------------------------------------------------------
+# REQUEST SCHEMA
+# ------------------------------------------------------------
+
+class ChatRequest(BaseModel):
+    # ID of the uploaded PDF to search.
+    document_id: str
+
+    # Question submitted by the user.
+    question: str = Field(min_length=1, max_length=2000)
+
+    # Number of relevant chunks to retrieve.
+    top_k: int = Field(default=3, ge=1, le=10)
+
+
+# ------------------------------------------------------------
+# HELPER: VALIDATE DOCUMENT ID
+# ------------------------------------------------------------
+
+def validate_document_id(document_id: str) -> str:
+    """Accept only valid UUIDs before building filesystem paths."""
+
+    try:
+        return str(UUID(document_id))
+    except (ValueError, AttributeError):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid document ID.",
+        )
+
+
+# ------------------------------------------------------------
+# HOME AND HEALTH ENDPOINTS
+# ------------------------------------------------------------
+
+@app.get("/")
+def home():
+    return {
+        "message": "AI Document Intelligence API is running",
+        "version": "0.2.0",
+    }
+
+
+@app.get("/health")
+def health():
+    return {"status": "healthy"}
+
+
+# ------------------------------------------------------------
+# ENDPOINT 1: UPLOAD A PDF
+# ------------------------------------------------------------
+
+@app.post("/documents/upload")
+async def upload_document(file: UploadFile = File(...)):
+    """Validate and save a PDF with a unique document ID."""
+
+    if not file.filename or Path(file.filename).suffix.lower() != ".pdf":
+        raise HTTPException(
+            status_code=400,
+            detail="Please upload a PDF file.",
+        )
+
+    content = await file.read(MAX_FILE_SIZE + 1)
+
+    if not content:
+        raise HTTPException(
+            status_code=400,
+            detail="The file is empty.",
+        )
+
+    if len(content) > MAX_FILE_SIZE:
+        raise HTTPException(
+            status_code=413,
+            detail="File size must not exceed 25 MB.",
+        )
+
+    if not content.startswith(b"%PDF-"):
+        raise HTTPException(
+            status_code=400,
+            detail="The uploaded file is not a valid PDF.",
+        )
+
+    document_id = str(uuid4())
+    file_path = UPLOAD_DIR / f"{document_id}.pdf"
+
+    try:
+        with fitz.open(stream=content, filetype="pdf") as document:
+            page_count = len(document)
+
+            if page_count == 0:
+                raise HTTPException(
+                    status_code=422,
+                    detail="The PDF contains no pages.",
+                )
+
+            has_text = any(
+                page.get_text("text").strip()
+                for page in document
+            )
+
+            if not has_text:
+                raise HTTPException(
+                    status_code=422,
+                    detail=(
+                        "No extractable text found. "
+                        "Scanned PDFs require OCR."
+                    ),
+                )
+
+        file_path.write_bytes(content)
+
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(
+            status_code=400,
+            detail="Could not read this PDF.",
+        ) from exc
+
+    return {
+        "document_id": document_id,
+        "filename": Path(file.filename).name,
+        "page_count": page_count,
+        "message": "PDF uploaded successfully. Index it next.",
+    }
+
+
+# ------------------------------------------------------------
+# ENDPOINT 2: INDEX AN UPLOADED DOCUMENT
+# ------------------------------------------------------------
+
+@app.post("/documents/{document_id}/index")
+def index_document(document_id: str):
+    """
+    Extract PDF text, create chunks and embeddings,
+    then save a document-specific FAISS index.
+    """
+
+    document_id = validate_document_id(document_id)
+    pdf_path = UPLOAD_DIR / f"{document_id}.pdf"
+
+    if not pdf_path.is_file():
+        raise HTTPException(
+            status_code=404,
+            detail="Document not found. Upload the PDF first.",
+        )
+
+    try:
+        # Step 1: Extract text while preserving page numbers.
+        pages = []
+
+        with fitz.open(pdf_path) as document:
+            for page_number, page in enumerate(document, start=1):
+                pages.append({
+                    "page_number": page_number,
+                    "text": page.get_text("text").strip(),
+                })
+
+        # Step 2: Split text into overlapping chunks.
+        chunks = chunk_document(
+            pages=pages,
+            document_id=document_id,
+            chunk_size=500,
+            overlap=75,
+        )
+
+        if not chunks:
+            raise HTTPException(
+                status_code=422,
+                detail="No extractable text was found.",
+            )
+
+        # Step 3: Generate one embedding per chunk.
+        embedded_chunks = embed_chunks(chunks)
+
+        # Step 4: Save the index and matching metadata
+        # in a directory belonging to this document.
+        document_dir = STORAGE_DIR / document_id
+
+        summary = build_index(
+            embedded_chunks,
+            index_path=document_dir / "documents.faiss",
+            metadata_path=document_dir / "chunks.json",
+        )
+
+        return {
+            "document_id": document_id,
+            "status": "indexed",
+            "total_pages": len(pages),
+            "total_chunks": summary["indexed_chunks"],
+            "embedding_dimensions": summary["embedding_dimensions"],
+            "message": "Document indexed successfully.",
+        }
+
+    except HTTPException:
+        raise
+    except Exception as exc:
+        # In production, log the exception securely.
+        raise HTTPException(
+            status_code=500,
+            detail="Document indexing failed.",
+        ) from exc
+
+
+# ------------------------------------------------------------
+# ENDPOINT 3: ASK A QUESTION
+# ------------------------------------------------------------
+
+@app.post("/chat")
+def chat(request: ChatRequest):
+    """Answer a question using one indexed document."""
+
+    document_id = validate_document_id(request.document_id)
+
+    # The RAG service retrieves relevant chunks and sends
+    # their text, along with the question, to Ollama.
+    try:
+        return answer_question(
+            question=request.question,
+            document_id=document_id,
+            top_k=request.top_k,
+        )
+
+    except FileNotFoundError as exc:
+        raise HTTPException(
+            status_code=404,
+            detail="Document index not found. Index the PDF first.",
+        ) from exc
+
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=400,
+            detail=str(exc),
+        ) from exc
+
+    except RuntimeError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=str(exc),
+        ) from exc

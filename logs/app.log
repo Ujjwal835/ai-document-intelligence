@@ -1,0 +1,350 @@
+2026-10-14 12:22:47,897 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 12:22:47,897 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 12:22:52,183 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 12:22:52,183 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 12:22:52,183 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 12:22:52,196 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 12:23:12,135 | INFO | app.main | main.py:64 | request method=GET path=/health status=200 duration_ms=11.25
+2026-10-14 12:27:11,120 | INFO | app.main | main.py:64 | request method=OPTIONS path=/documents/upload status=405 duration_ms=0.23
+2026-10-14 12:27:51,662 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 12:27:51,663 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 12:27:55,929 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 12:27:55,929 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 12:27:55,929 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 12:27:55,943 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 12:28:02,598 | INFO | app.main | main.py:88 | request method=OPTIONS path=/documents/upload status=200 duration_ms=0.17
+2026-10-14 12:28:16,634 | INFO | app.main | main.py:88 | request method=GET path=/health status=200 duration_ms=12.2
+2026-10-14 14:17:35,037 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 14:17:35,037 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 14:17:39,240 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 14:17:39,240 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 14:17:39,240 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 14:17:39,254 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 14:17:51,567 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 14:17:51,567 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 14:17:56,099 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 14:17:56,099 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 14:17:56,099 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 14:17:56,113 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 14:18:56,144 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=18.55
+2026-10-14 14:18:56,425 | INFO | app.main | main.py:94 | request method=GET path=/favicon.ico status=404 duration_ms=0.19
+2026-10-14 14:55:39,005 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 14:55:39,005 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 14:55:43,854 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 14:55:43,854 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 14:55:43,854 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 14:55:43,869 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 14:55:56,037 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=19.14
+2026-10-14 14:56:07,404 | INFO | app.main | main.py:94 | request method=GET path=/health status=200 duration_ms=2.28
+2026-10-14 14:56:52,691 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=3.42
+2026-10-14 15:00:32,479 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=3.23
+2026-10-14 15:00:32,491 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=1.65
+2026-10-14 15:00:48,626 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=3.14
+2026-10-14 15:00:48,639 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=1.7
+2026-10-14 15:00:58,194 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=3.2
+2026-10-14 15:00:58,199 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=1.63
+2026-10-14 15:09:17,632 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=4.75
+2026-10-14 15:09:17,637 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=9.63
+2026-10-14 15:09:24,024 | INFO | app.main | main.py:259 | document_uploaded document_id=086178a2-cf69-4a08-9c97-6ac781e3b89c filename=advt_157.pdf pages=14
+2026-10-14 15:09:24,025 | INFO | app.main | main.py:94 | request method=POST path=/documents/upload status=201 duration_ms=14.73
+2026-10-14 15:09:24,090 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=2.44
+2026-10-14 15:09:39,799 | INFO | app.main | main.py:304 | document_indexing_started document_id=086178a2-cf69-4a08-9c97-6ac781e3b89c
+2026-10-14 15:09:40,067 | INFO | app.main | main.py:365 | document_indexed document_id=086178a2-cf69-4a08-9c97-6ac781e3b89c chunks=20 dimensions=384
+2026-10-14 15:09:40,068 | INFO | app.main | main.py:94 | request method=POST path=/documents/086178a2-cf69-4a08-9c97-6ac781e3b89c/index status=200 duration_ms=274.21
+2026-10-14 15:09:40,094 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=3.27
+2026-10-14 15:09:57,299 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=6.14
+2026-10-14 15:09:59,109 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=3.33
+2026-10-14 15:10:00,198 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=3.43
+2026-10-14 15:10:01,834 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=2.94
+2026-10-14 15:10:25,054 | INFO | app.main | main.py:259 | document_uploaded document_id=76857bef-35a7-416f-bf27-78bd539652c4 filename=CAHNDAN TICKET.pdf pages=2
+2026-10-14 15:10:25,055 | INFO | app.main | main.py:94 | request method=POST path=/documents/upload status=201 duration_ms=11.35
+2026-10-14 15:10:25,069 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=2.52
+2026-10-14 15:10:29,251 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=3.36
+2026-10-14 15:10:34,811 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=5.82
+2026-10-14 15:10:34,812 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=6.57
+2026-10-14 15:11:02,416 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=6.44
+2026-10-14 15:11:08,103 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=3.54
+2026-10-14 15:11:48,583 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=3.39
+2026-10-14 15:14:29,852 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=3.36
+2026-10-14 15:14:42,675 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=3.43
+2026-10-14 15:14:46,685 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=5.39
+2026-10-14 15:14:46,687 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=4.51
+2026-10-14 15:15:47,016 | INFO | app.main | main.py:94 | request method=POST path=/chat status=200 duration_ms=2305.35
+2026-10-14 15:16:51,405 | INFO | app.main | main.py:94 | request method=POST path=/chat status=200 duration_ms=694.95
+2026-10-14 15:18:56,558 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=3.36
+2026-10-14 15:18:56,567 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=2.17
+2026-10-14 15:19:09,121 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=3.27
+2026-10-14 15:19:25,452 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=3.27
+2026-10-14 15:20:02,492 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=3.27
+2026-10-14 15:20:07,354 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=3.43
+2026-10-14 15:20:27,584 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=3.25
+2026-10-14 15:20:34,996 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=5.97
+2026-10-14 15:20:34,996 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=6.73
+2026-10-14 15:20:38,399 | INFO | app.main | main.py:94 | request method=GET path=/documents/76857bef-35a7-416f-bf27-78bd539652c4 status=200 duration_ms=3.15
+2026-10-14 15:20:40,400 | INFO | app.main | main.py:94 | request method=GET path=/documents/76857bef-35a7-416f-bf27-78bd539652c4 status=200 duration_ms=2.46
+2026-10-14 15:20:41,403 | INFO | app.main | main.py:94 | request method=GET path=/documents/086178a2-cf69-4a08-9c97-6ac781e3b89c status=200 duration_ms=2.2
+2026-10-14 15:20:42,406 | INFO | app.main | main.py:94 | request method=GET path=/documents/086178a2-cf69-4a08-9c97-6ac781e3b89c status=200 duration_ms=2.16
+2026-10-14 15:20:42,537 | INFO | app.main | main.py:94 | request method=GET path=/documents/086178a2-cf69-4a08-9c97-6ac781e3b89c status=200 duration_ms=1.63
+2026-10-14 15:20:56,691 | INFO | app.main | main.py:94 | request method=GET path=/documents/086178a2-cf69-4a08-9c97-6ac781e3b89c status=200 duration_ms=2.59
+2026-10-14 15:20:58,765 | INFO | app.main | main.py:94 | request method=GET path=/documents/086178a2-cf69-4a08-9c97-6ac781e3b89c status=200 duration_ms=2.46
+2026-10-14 15:20:59,080 | INFO | app.main | main.py:94 | request method=GET path=/documents/086178a2-cf69-4a08-9c97-6ac781e3b89c status=200 duration_ms=1.95
+2026-10-14 15:20:59,810 | INFO | app.main | main.py:94 | request method=GET path=/documents/76857bef-35a7-416f-bf27-78bd539652c4 status=200 duration_ms=2.01
+2026-10-14 15:21:01,035 | INFO | app.main | main.py:94 | request method=GET path=/documents/086178a2-cf69-4a08-9c97-6ac781e3b89c status=200 duration_ms=2.53
+2026-10-14 15:21:03,092 | INFO | app.main | main.py:94 | request method=GET path=/documents/76857bef-35a7-416f-bf27-78bd539652c4 status=200 duration_ms=2.5
+2026-10-14 15:21:06,588 | INFO | app.main | main.py:94 | request method=GET path=/documents/086178a2-cf69-4a08-9c97-6ac781e3b89c status=200 duration_ms=2.49
+2026-10-14 15:21:12,075 | INFO | app.main | main.py:94 | request method=GET path=/documents/76857bef-35a7-416f-bf27-78bd539652c4 status=200 duration_ms=2.5
+2026-10-14 15:21:42,588 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=5.8
+2026-10-14 15:21:42,588 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=6.85
+2026-10-14 15:37:12,080 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=6.2
+2026-10-14 15:37:12,081 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=7.26
+2026-10-14 15:37:15,242 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=3.2
+2026-10-14 15:37:15,250 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=2.44
+2026-10-14 15:37:41,469 | INFO | app.main | main.py:94 | request method=POST path=/chat status=200 duration_ms=2957.22
+2026-10-14 15:38:03,825 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=5.83
+2026-10-14 15:38:03,826 | INFO | app.main | main.py:94 | request method=GET path=/documents status=200 duration_ms=6.55
+2026-10-14 15:39:49,252 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 15:39:49,252 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 15:39:52,905 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 15:39:52,905 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 15:39:52,905 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 15:39:52,919 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 15:39:56,102 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 15:39:56,102 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 15:39:59,763 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 15:39:59,764 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 15:39:59,764 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 15:39:59,777 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 15:40:02,949 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 15:40:02,949 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 15:40:06,340 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 15:40:06,340 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 15:40:06,340 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 15:40:06,354 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 15:40:15,349 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 15:40:15,350 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 15:40:19,666 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 15:40:19,666 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 15:40:19,666 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 15:40:19,680 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 15:40:22,861 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 15:40:22,861 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 15:40:26,888 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 15:40:26,888 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 15:40:26,888 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 15:40:26,902 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 15:44:58,563 | INFO | app.main | main.py:95 | request method=GET path=/documents status=200 duration_ms=22.84
+2026-10-14 15:44:58,564 | INFO | app.main | main.py:95 | request method=GET path=/documents status=200 duration_ms=25.32
+2026-10-14 15:45:16,607 | INFO | app.main | main.py:95 | request method=POST path=/chat status=200 duration_ms=2521.83
+2026-10-14 15:45:41,563 | INFO | app.main | main.py:95 | request method=GET path=/documents/086178a2-cf69-4a08-9c97-6ac781e3b89c/file status=200 duration_ms=3.58
+2026-10-14 15:45:48,059 | INFO | app.main | main.py:95 | request method=GET path=/documents/086178a2-cf69-4a08-9c97-6ac781e3b89c/file status=200 duration_ms=2.53
+2026-10-14 15:46:00,274 | INFO | app.main | main.py:95 | request method=GET path=/documents/086178a2-cf69-4a08-9c97-6ac781e3b89c/file status=200 duration_ms=2.53
+2026-10-14 15:46:09,503 | INFO | app.main | main.py:95 | request method=GET path=/documents/086178a2-cf69-4a08-9c97-6ac781e3b89c/file status=200 duration_ms=2.58
+2026-10-14 15:48:13,843 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 15:48:13,843 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 15:48:17,228 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 15:48:17,229 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 15:48:17,229 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 15:48:17,242 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 15:48:35,745 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 15:48:35,746 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 15:48:39,151 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 15:48:39,151 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 15:48:39,151 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 15:48:39,165 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 15:48:53,798 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 15:48:53,798 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 15:48:57,145 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 15:48:57,145 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 15:48:57,145 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 15:48:57,161 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 15:49:00,331 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 15:49:00,331 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 15:49:03,697 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 15:49:03,698 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 15:49:03,698 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 15:49:03,711 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 15:49:28,123 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 15:49:28,123 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 15:49:31,640 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 15:49:31,640 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 15:49:31,640 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 15:49:31,653 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 15:49:35,198 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 15:49:35,198 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 15:49:38,593 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 15:49:38,593 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 15:49:38,594 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 15:49:38,608 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 15:49:41,768 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 15:49:41,768 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 15:49:45,166 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 15:49:45,166 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 15:49:45,166 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 15:49:45,179 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 15:49:48,356 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 15:49:48,356 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 15:49:51,798 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 15:49:51,798 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 15:49:51,798 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 15:49:51,811 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 15:49:55,036 | INFO | app.main | main.py:95 | request method=GET path=/documents status=200 duration_ms=23.96
+2026-10-14 15:49:55,036 | INFO | app.main | main.py:95 | request method=GET path=/documents status=200 duration_ms=22.72
+2026-10-14 15:50:05,688 | ERROR | app.main | main.py:108 | request_failed method=POST path=/chat duration_ms=168.74
+Traceback (most recent call last):
+  File "/data/ujjwal/projects/ai-document-intelligence/app/main.py", line 92, in log_requests
+    response = await call_next(request)
+  File "/data/ujjwal/projects/ai-document-intelligence/.venv/lib64/python3.9/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/data/ujjwal/projects/ai-document-intelligence/.venv/lib64/python3.9/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/data/ujjwal/projects/ai-document-intelligence/.venv/lib64/python3.9/site-packages/starlette/middleware/cors.py", line 85, in __call__
+    await self.app(scope, receive, send)
+  File "/data/ujjwal/projects/ai-document-intelligence/.venv/lib64/python3.9/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/data/ujjwal/projects/ai-document-intelligence/.venv/lib64/python3.9/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/data/ujjwal/projects/ai-document-intelligence/.venv/lib64/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/data/ujjwal/projects/ai-document-intelligence/.venv/lib64/python3.9/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/data/ujjwal/projects/ai-document-intelligence/.venv/lib64/python3.9/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/data/ujjwal/projects/ai-document-intelligence/.venv/lib64/python3.9/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/data/ujjwal/projects/ai-document-intelligence/.venv/lib64/python3.9/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/data/ujjwal/projects/ai-document-intelligence/.venv/lib64/python3.9/site-packages/fastapi/routing.py", line 121, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/data/ujjwal/projects/ai-document-intelligence/.venv/lib64/python3.9/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/data/ujjwal/projects/ai-document-intelligence/.venv/lib64/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/data/ujjwal/projects/ai-document-intelligence/.venv/lib64/python3.9/site-packages/fastapi/routing.py", line 107, in app
+    response = await f(request)
+  File "/data/ujjwal/projects/ai-document-intelligence/.venv/lib64/python3.9/site-packages/fastapi/routing.py", line 448, in app
+    content = await serialize_response(
+  File "/data/ujjwal/projects/ai-document-intelligence/.venv/lib64/python3.9/site-packages/fastapi/routing.py", line 286, in serialize_response
+    raise ResponseValidationError(
+fastapi.exceptions.ResponseValidationError: 1 validation error:
+  {'type': 'missing', 'loc': ('response', 'document_id'), 'msg': 'Field required', 'input': {'question': 'When is my birthday', 'answer': 'No relevant document passages were found.', 'sources': []}}
+
+  File "/data/ujjwal/projects/ai-document-intelligence/app/main.py", line 407, in chat
+    POST /chat
+2026-10-14 15:51:31,228 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 15:51:31,228 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 15:51:34,601 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 15:51:34,601 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 15:51:34,601 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 15:51:34,615 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 15:51:38,296 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 15:51:38,297 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 15:51:41,650 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 15:51:41,650 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 15:51:41,650 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 15:51:41,664 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 15:51:44,772 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 15:51:44,772 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 15:51:48,186 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 15:51:48,186 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 15:51:48,186 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 15:51:48,199 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 15:51:51,405 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 15:51:51,405 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 15:51:54,753 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 15:51:54,753 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 15:51:54,753 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 15:51:54,766 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 15:51:54,827 | INFO | app.main | main.py:95 | request method=GET path=/documents status=200 duration_ms=33.84
+2026-10-14 15:51:54,828 | INFO | app.main | main.py:95 | request method=GET path=/documents status=200 duration_ms=36.83
+2026-10-14 15:51:54,829 | INFO | app.main | main.py:95 | request method=GET path=/documents status=200 duration_ms=36.06
+2026-10-14 15:51:54,829 | INFO | app.main | main.py:95 | request method=GET path=/documents status=200 duration_ms=35.48
+2026-10-14 15:52:14,307 | INFO | app.main | main.py:95 | request method=POST path=/chat status=200 duration_ms=164.33
+2026-10-14 15:52:32,949 | INFO | app.main | main.py:95 | request method=POST path=/chat status=200 duration_ms=2346.81
+2026-10-14 15:52:58,576 | INFO | app.main | main.py:95 | request method=GET path=/documents/086178a2-cf69-4a08-9c97-6ac781e3b89c/file status=200 duration_ms=3.19
+2026-10-14 15:56:35,988 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 15:56:35,988 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 15:56:39,829 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 15:56:39,829 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 15:56:39,829 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 15:56:39,843 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 16:04:29,093 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 16:04:29,093 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 16:04:33,031 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 16:04:33,031 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 16:04:33,031 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 16:04:33,044 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 16:06:30,264 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 16:06:30,264 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 16:06:34,090 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 16:06:34,090 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 16:06:34,090 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 16:06:34,103 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 16:06:41,319 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 16:06:41,319 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 16:06:45,235 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 16:06:45,235 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 16:06:45,235 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 16:06:45,248 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 16:06:48,371 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:219 | Use pytorch device_name: cuda:0
+2026-10-14 16:06:48,371 | INFO | sentence_transformers.SentenceTransformer | SentenceTransformer.py:227 | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-10-14 16:06:52,397 | INFO | faiss.loader | loader.py:108 | Loading faiss with AVX512-SPR support.
+2026-10-14 16:06:52,397 | INFO | faiss.loader | loader.py:113 | Could not load library with AVX512-SPR support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
+2026-10-14 16:06:52,397 | INFO | faiss.loader | loader.py:120 | Loading faiss with AVX512 support.
+2026-10-14 16:06:52,411 | INFO | faiss.loader | loader.py:122 | Successfully loaded faiss with AVX512 support.
+2026-10-14 16:06:52,459 | INFO | app.main | main.py:129 | request method=GET path=/documents status=200 duration_ms=23.29
+2026-10-14 16:06:52,460 | INFO | app.main | main.py:129 | request method=GET path=/documents status=200 duration_ms=24.5
+2026-10-14 16:09:53,521 | INFO | app.main | main.py:129 | request method=GET path=/documents status=200 duration_ms=3.49
+2026-10-14 16:09:55,774 | INFO | app.main | main.py:129 | request method=GET path=/documents status=200 duration_ms=3.45
+2026-10-14 16:10:02,758 | INFO | app.main | main.py:129 | request method=GET path=/documents status=200 duration_ms=3.37
+2026-10-14 16:10:42,321 | INFO | app.main | main.py:129 | request method=GET path=/documents status=200 duration_ms=3.43
+2026-10-14 16:10:43,407 | INFO | app.main | main.py:129 | request method=GET path=/documents status=200 duration_ms=3.36
+2026-10-14 16:10:46,839 | INFO | app.main | main.py:129 | request method=GET path=/documents status=200 duration_ms=3.78
+2026-10-14 16:10:50,492 | INFO | app.main | main.py:129 | request method=GET path=/documents status=200 duration_ms=4.43
+2026-10-14 16:10:50,495 | INFO | app.main | main.py:129 | request method=GET path=/documents status=200 duration_ms=4.69
+2026-10-14 16:13:42,970 | INFO | app.main | main.py:129 | request method=GET path=/documents status=200 duration_ms=3.4
+2026-10-14 16:13:47,380 | INFO | app.main | main.py:129 | request method=GET path=/documents status=200 duration_ms=3.29
+2026-10-14 16:13:49,392 | INFO | app.main | main.py:129 | request method=GET path=/documents status=200 duration_ms=3.29
+2026-10-14 16:13:52,643 | INFO | app.main | main.py:129 | request method=GET path=/documents status=200 duration_ms=4.8
+2026-10-14 16:13:52,646 | INFO | app.main | main.py:129 | request method=GET path=/documents status=200 duration_ms=4.63
+2026-10-14 16:15:05,378 | INFO | app.main | main.py:129 | request method=GET path=/documents status=200 duration_ms=3.45
+2026-10-14 16:15:06,447 | INFO | app.main | main.py:129 | request method=GET path=/documents status=200 duration_ms=3.39
+2026-10-14 16:15:11,515 | INFO | app.main | main.py:129 | request method=GET path=/documents status=200 duration_ms=5.82
+2026-10-14 16:15:11,516 | INFO | app.main | main.py:129 | request method=GET path=/documents status=200 duration_ms=6.94
+2026-10-14 16:15:20,598 | INFO | app.main | main.py:339 | document_indexing_started document_id=76857bef-35a7-416f-bf27-78bd539652c4
+2026-10-14 16:15:20,749 | INFO | app.main | main.py:400 | document_indexed document_id=76857bef-35a7-416f-bf27-78bd539652c4 chunks=3 dimensions=384
+2026-10-14 16:15:20,750 | INFO | app.main | main.py:129 | request method=POST path=/documents/76857bef-35a7-416f-bf27-78bd539652c4/index status=200 duration_ms=157.11
+2026-10-14 16:15:20,767 | INFO | app.main | main.py:129 | request method=GET path=/documents status=200 duration_ms=2.36
+2026-10-14 16:15:47,254 | INFO | app.main | main.py:129 | request method=POST path=/chat status=200 duration_ms=46.08
+2026-10-14 16:16:25,909 | INFO | app.main | main.py:129 | request method=POST path=/chat status=200 duration_ms=8.18
+2026-10-14 16:16:49,615 | INFO | app.main | main.py:129 | request method=POST path=/chat status=200 duration_ms=2135.79
+2026-10-14 16:17:41,905 | INFO | app.main | main.py:129 | request method=POST path=/chat status=200 duration_ms=659.73
+2026-10-14 16:18:08,060 | INFO | app.main | main.py:129 | request method=GET path=/documents/76857bef-35a7-416f-bf27-78bd539652c4 status=200 duration_ms=3.26
+2026-10-14 16:18:25,733 | INFO | app.main | main.py:129 | request method=GET path=/documents status=200 duration_ms=6.53
+2026-10-14 16:18:25,734 | INFO | app.main | main.py:129 | request method=GET path=/documents status=200 duration_ms=7.41

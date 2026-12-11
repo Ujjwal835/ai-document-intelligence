@@ -1,0 +1,295 @@
+source .venv/bin/activate
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+
+-- Create a separate login role for the FastAPI application.
+CREATE ROLE ai_doc_app WITH LOGIN;
+\password ai_doc_app
+-- Create the database owned by our application role.
+CREATE DATABASE ai_document_intelligence OWNER ai_doc_app;
+
+
+AI Document Intelligence Platform — Complete Project Summary
+Project reference guide · Updated 14 October 2026
+You are building an AI-powered document question-answering platform using Retrieval-Augmented Generation (RAG). The objective is to let users upload PDF documents, process them into searchable text chunks, generate embeddings, retrieve relevant information, and ask questions answered by a locally running LLM with source citations.
+This guide is divided into the project overview, architecture, backend file responsibilities, frontend features, current implementation status, and resume-ready descriptions.
+1. Project overview
+
+AI Document Intelligence Platform
+Full-stack application · RAG · Semantic search · Local LLM
+
+
+
+Backend
+FastAPI + Python
+
+Frontend
+Next.js + React
+
+Metadata database
+PostgreSQL
+
+Vector search
+FAISS
+
+Embedding model
+all-MiniLM-L6-v2
+
+Language model
+Ollama · Qwen 2.5 3B
+
+
+
+The problem it solves: Traditional PDF readers require users to search through documents manually. This platform retrieves relevant passages from an uploaded document and supplies them to an LLM, allowing users to ask questions in natural language and receive answers grounded in the document.
+2. How the complete system works
+1. Upload PDF
+Next.js frontend → FastAPI upload endpoint
+
+2. Extract and chunk text
+Extract text from PDF pages and split it into manageable chunks
+
+3. Generate embeddings
+Sentence Transformers converts each chunk into a numerical vector
+
+4. Store document index
+FAISS vector index + chunk metadata; PostgreSQL document records
+
+5. Retrieve relevant passages
+Embed the user's question and search the selected document's FAISS index
+
+6. Generate a grounded answer
+Retrieved context → Ollama Qwen 2.5 3B → answer with source references
+
+
+The important distinction is that FAISS retrieves relevant text, while the LLM generates the answer. The embedding model does not generate the answer, and the LLM does not need to read the entire PDF for every question.
+3. Backend folder structure and file responsibilities
+Your backend is built with Python and FastAPI. The following files have been discussed or implemented in the project.
+ai-document-intelligence/
+├── app/
+│   ├── main.py
+│   ├── models.py
+│   └── services/
+│       ├── chunking.py
+│       ├── embedding.py
+│       ├── vector_store.py
+│       └── rag_service.py
+├── storage/
+│   └── documents/
+│       └── <document-uuid>/
+│           ├── documents.faiss
+│           └── chunks.json
+├── .env
+├── .venv/
+└── frontend/
+
+
+This is a conceptual map of the files confirmed in our work; database/session configuration and any additional helper modules may exist elsewhere in your repository.
+Core application files
+
+app/main.py — API layer
+The main entry point of the FastAPI backend. It defines application configuration, middleware, API endpoints, and request handling.
+Responsibilities:
+- POST /documents/upload — upload and process a PDF.
+- POST /documents/{document_id}/index — build the document's searchable vector index.
+- POST /chat — answer a question using RAG.
+- GET /documents — list, search, filter, and paginate documents.
+- GET /documents/{document_id} — retrieve document details.
+- DELETE /documents/{document_id} — delete a document and its associated files.
+- GET /documents/{document_id}/file — retrieve the PDF for viewing.
+- GET /health — health-check endpoint.
+It also contains request logging, CORS configuration, API-key verification, and error handling.
+
+
+
+
+app/models.py — database models
+Defines the SQLAlchemy models used to represent document metadata and processing state in PostgreSQL.
+Document records support fields such as document ID, filename, page count, status, chunk count, timestamps, embedding dimensions, and processing errors, as applicable to the model and API response.
+
+
+
+RAG service files
+These four files implement the central AI pipeline.
+app/services/chunking.py
+
+Splits extracted PDF text into smaller chunks suitable for embedding and retrieval. Retains page information such as page_start and page_end so retrieved passages can be traced to the source document.
+
+
+app/services/embedding.py
+
+Loads sentence-transformers/all-MiniLM-L6-v2 and generates embeddings for document chunks and user questions. Embeddings are normalized to support cosine-similarity-style comparisons using inner product.
+
+
+app/services/vector_store.py
+
+Builds a separate FAISS IndexFlatIP index for each document, persists it as documents.faiss, stores associated chunk metadata in chunks.json, and retrieves the most relevant chunks with similarity scores.
+
+
+app/services/rag_service.py
+
+Orchestrates question answering. Retrieves the top relevant chunks, applies the configured similarity threshold (RAG_MIN_SIMILARITY, default 0.25 in the current implementation), constructs context with source labels such as [S1], calls the local Ollama model, and validates citation labels in the generated answer.
+
+
+How these backend files connect
+File	Input	Output
+chunking.py	Extracted PDF text and page data	Text chunks with page metadata
+embedding.py	Text chunks or user question	Numerical vectors
+vector_store.py	Vectors and chunk metadata	Saved FAISS index and retrieved chunks
+rag_service.py	Question and document ID	Generated answer and source references
+main.py	HTTP requests	API responses
+models.py	Database records and ORM operations	Persistent document metadata
+Remember the flow: main.py → chunking.py → embedding.py → vector_store.py for indexing; then main.py → rag_service.py → vector_store.py → embedding.py and Ollama for question answering, with the exact calls coordinated by the services.
+4. Frontend responsibilities
+Your frontend uses Next.js App Router, JavaScript, React, Tailwind CSS, shadcn/ui, and Lucide icons.
+File or area	Responsibility
+frontend/src/app/documents/page.js	Main dashboard, document list, search, status filters, pagination, details, deletion, and indexing actions
+frontend/src/components/UploadDocument.jsx	PDF selection, file-size validation, upload state, upload feedback, and immediate indexing action
+frontend/src/components/DocumentChat.jsx	Document selection and chat interface; the next area to review and improve
+frontend/src/app/api/chat/route.js	Proxies chat requests from Next.js to FastAPI
+frontend/src/app/api/documents/route.js	Proxies document listing requests
+frontend/src/app/api/documents/upload/route.js	Proxies PDF uploads
+frontend/src/app/api/documents/[documentId]/route.js	Proxies document details and deletion
+frontend/src/app/api/documents/[documentId]/index/route.js	Proxies indexing requests
+frontend/src/app/api/documents/[documentId]/file/route.js	Proxies PDF file retrieval for viewing
+The Next.js API routes form a server-side proxy layer between the browser and FastAPI. They use environment variables to locate the backend and send the X-API-Key header, keeping the backend API key out of client-side JavaScript.
+5. Features implemented so far
+PDF ingestion and document management
+- PDF upload with a 25 MB frontend file-size limit.
+- PDF page/text processing and document metadata.
+- Persistent document records in PostgreSQL.
+- Document listing, filename search, status filtering, pagination, details, and deletion.
+
+
+
+RAG indexing and semantic retrieval
+- Text chunking with page metadata.
+- Sentence Transformer embeddings.
+- Per-document FAISS vector indexes.
+- Similarity-score-based retrieval and configurable minimum relevance threshold.
+- Local index and chunk-metadata persistence.
+
+
+
+LLM question answering
+- Local inference using Ollama and qwen2.5:3b.
+- Context-grounded question answering.
+- Source labels and citation validation.
+- A no-relevant-context response path to avoid answering unsupported questions.
+
+
+
+Frontend and API security improvements
+- Dashboard with document status and management actions.
+- Next.js server-side API proxy routes.
+- Backend API-key middleware using X-API-Key.
+- Request logging, error handling, and CORS configuration.
+- PDF retrieval and viewer-related work.
+
+
+
+One recent improvement was fixing the dashboard's indexing workflow. The Index button is now driven by the document's persisted status in the dashboard, so a document can still be indexed after a page refresh. The upload form's own temporary state is separate from that persistent dashboard state.
+6. Important concepts to remember
+These are the technical concepts most worth revising when explaining this project in an interview.
+- RAG: Retrieves relevant external context before generation, helping ground LLM answers in the document.
+- Embedding: Represents text as a numerical vector so semantically related passages can be compared.
+- FAISS: Performs vector similarity search. Your current IndexFlatIP index uses inner product; with normalized embeddings, this corresponds to cosine similarity.
+- Chunking: Divides a long document into smaller retrieval units while preserving page references.
+- Similarity threshold: Filters weakly matching chunks before they are sent to the LLM. A threshold that's too high can exclude useful evidence; one that's too low can introduce irrelevant context.
+- Source citations: Link generated answers to retrieved chunks. Citation-label validation helps catch unsupported source labels, but does not by itself prove that every claim is factually supported by the cited passage.
+- Local inference: Ollama runs Qwen locally, reducing dependence on external LLM APIs and allowing document content to remain on the local server during inference.
+Why both PostgreSQL and FAISS?
+They serve different purposes.
+PostgreSQL	FAISS
+Stores document metadata and lifecycle state	Stores searchable vector representations
+Supports filtering, listing, pagination, and updates	Supports nearest-neighbor retrieval
+Manages document status and timestamps	Helps identify relevant text chunks
+The current design uses PostgreSQL for metadata and local FAISS index files for vector retrieval. Do not describe it as a pgvector-based system unless you actually migrate vector storage to PostgreSQL with pgvector.
+7. Deployment and configuration
+Your development and testing environment is:
+- Operating system: RHEL 9.7 server.
+- Project directory: /data/ujjwal/projects/ai-document-intelligence.
+- Backend: Python virtual environment .venv, FastAPI, and Uvicorn.
+- Database: PostgreSQL 16.
+- LLM runtime: Ollama with qwen2.5:3b.
+- Embedding model: sentence-transformers/all-MiniLM-L6-v2.
+- Frontend: Next.js development server, typically on port 3000.
+- Backend: FastAPI, typically on port 8000.
+- Configuration: .env for backend secrets/settings and frontend/.env.local for server-side frontend configuration.
+The embedding model was also configured to work in offline mode using the Hugging Face cache, because the server environment had network/proxy constraints.
+Security reminder: API-key middleware protects the FastAPI service boundary, but it is not a substitute for user authentication and per-document authorization if the application will be accessible to multiple untrusted users.
+8. Current project status and next work
+Core RAG backend and document management
+The main ingestion, embedding, vector retrieval, LLM integration, and document-management paths have been implemented and exercised during development.
+
+
+
+Next: end-to-end chat and citations validation
+Verify DocumentChat.jsx, ensure source excerpts and page numbers are displayed correctly, validate PDF viewer navigation, and test unsupported questions and retrieval quality.
+
+
+
+Before production deployment
+Add user authentication and document-level authorization, test API-key/CORS behavior, validate error cases, and run end-to-end tests. These should not be represented as completed unless implemented and verified.
+
+
+
+The project is an active build. The summary above describes implemented components and work discussed so far, not a claim that every feature has completed production-grade testing.
+
+9. Resume-ready project description
+Use the following version in your resume. It emphasizes the architecture, RAG pipeline, backend engineering, and measurable technical responsibilities without inventing performance metrics.
+AI Document Intelligence Platform | Python, FastAPI, Next.js, PostgreSQL, FAISS, Sentence Transformers, Ollama
+- Developed a full-stack Retrieval-Augmented Generation (RAG) platform for PDF ingestion, semantic search, and natural-language question answering using a locally hosted LLM.
+- Implemented document chunking, page-level metadata tracking, and vector embedding generation using Sentence Transformers (all-MiniLM-L6-v2), with FAISS-based semantic retrieval.
+- Integrated a local Qwen 2.5 3B model through Ollama to generate context-grounded answers with source references and configurable similarity-threshold filtering.
+- Built REST APIs and document-management workflows using FastAPI and PostgreSQL, supporting PDF uploads, indexing, document search, pagination, status tracking, retrieval, and deletion.
+- Developed a responsive Next.js dashboard with server-side API proxy routes, document status management, and API-key-based backend request protection.
+Key engineering focus: RAG pipeline design, vector similarity search, LLM integration, REST API development, document processing, and local AI deployment.
+
+
+
+
+Shorter version for a one-page resume
+AI Document Intelligence Platform — FastAPI, Next.js, PostgreSQL, FAISS, Sentence Transformers, Ollama
+Built a full-stack RAG application that enables semantic search and question answering over PDF documents using a locally hosted Qwen 2.5 3B LLM. Implemented document chunking, embeddings, FAISS-based retrieval, source-aware answer generation, and REST APIs for document ingestion and lifecycle management. Developed a Next.js dashboard and server-side API proxy layer with API-key-based backend protection.
+
+
+
+
+Resume advice: Do not add claims such as “reduced response time by 70%,” “supports millions of documents,” or “production-ready” until you have benchmarks or implementation evidence. Once the end-to-end workflow is stable, we can add measured retrieval quality, latency, and throughput results.
+
+10. A quick memory aid for future revision
+Remember this five-part sequence:
+1
+
+Ingest
+FastAPI + PDF processing + PostgreSQL
+
+
+2
+
+Transform
+Chunking + Sentence Transformer embeddings
+
+
+3
+
+Retrieve
+FAISS + similarity scoring + relevant context
+
+
+4
+
+Generate
+Ollama + Qwen + source-aware answers
+
+
+5
+
+Present
+Next.js dashboard + chat + document viewer
+
+
+
+The one-sentence explanation to remember for interviews is:
+I built a full-stack RAG platform that ingests PDFs, converts their contents into embeddings, retrieves semantically relevant passages using FAISS, and uses a locally hosted LLM to answer questions with document-grounded source references.
+
+This gives you a reusable technical reference for continuing development and a solid foundation for discussing the project in backend or AI engineering interviews
